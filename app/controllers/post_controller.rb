@@ -1,10 +1,10 @@
 class PostController < ApplicationController
+  before_action :set_post, only: %i[ show edit update destroy]
   def index
     @posts = Post.all
   end
 
   def show
-    @post = Post.find(params[:id])
   end
 
   def new
@@ -14,17 +14,21 @@ class PostController < ApplicationController
   def create
     @post = Post.new(post_params)
     if @post.save
-      # post_path => /posts/:id
       redirect_to post_path(@post), notice: "Post was successfully created"
     else
       render :new, status: :unprocessable_entity
     end
   end
 
-  def edit
+  def update
+    if @post.update(post_params)
+      redirect_to post_path(@post), notice: "Post was successfully updated"
+    else
+      render :new, status: :unprocessable_entity
+    end
   end
 
-  def update
+  def edit
   end
 
   def destroy
@@ -34,5 +38,9 @@ class PostController < ApplicationController
 
   def post_params
     params.require(:post).permit(:title, :body)
+  end
+
+  def set_post
+    @post = Post.find(params[:id])
   end
 end

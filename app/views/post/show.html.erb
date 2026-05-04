@@ -1,7 +1,9 @@
-<div>
+<div class="w-full flex flex-col items-center justify-start min-h-screen gap-4">
   <h1 class="font-bold text-4xl">Post#show</h1>
   <p>Find me in app/views/post/show.html.erb</p>
-  <p><strong>id:</strong><%= @post.id%></p>
-  <p><strong>title:</strong><%= @post.title%></p>
-  <p><strong>body:</strong><%= @post.body%></p>
+  <p><strong>id: </strong><%= @post.id%></p>
+  <p><strong>title: </strong><%= @post.title%></p>
+  <p><strong>body: </strong><%= @post.body%></p>
+  <%= link_to "Post page", posts_path, class: "bg-blue-500 text-white px-4 py-2 rounded" %>
+  <%= link_to "Edit Post", edit_post_path(@post), class: "bg-yellow-500 text-white px-4 py-2 rounded" %>
 </div>
