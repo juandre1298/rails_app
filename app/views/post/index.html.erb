@@ -15,9 +15,10 @@
         <tr>
           <td class="border px-4 py-2"><%= post.id%></td>
           <td class="border px-4 py-2"><%= post.title%></td>
-          <td class="border px-4 py-2">
+          <td class="border px-4 py-2 flex gap-4 justify-center">
             <%= link_to "Show", post_path(post), class: "text-blue-500 hover:underline"%>
             <%= link_to "Edit", edit_post_path(post), class: "text-yellow-500 hover:underline"%>
+            <%= button_to "Delete", post_path(post), method: :delete, data: {turbo_confirm: "Are you sure?"}, class: "text-red-500 hover:underline"%>
           </td>
         </tr>
       <% end %>

@@ -32,6 +32,11 @@ class PostController < ApplicationController
   end
 
   def destroy
+    if @post.delete
+      redirect_to posts_path, notice: "Post was successfully deleted"
+    else
+      redirect_to post_path(@post), alert: "Failed to delete post"
+    end
   end
 
   private

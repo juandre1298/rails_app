@@ -16,9 +16,10 @@ Rails.application.routes.draw do
   get "pages/about", to: "pages#about"
 
   get "posts", to: "post#index", as: "posts"
-  get "posts/:id", to: "post#show", as: "post"
   get "posts/new", to: "post#new"
   post "posts", to: "post#create"
   get "posts/:id/edit", to: "post#edit", as: "edit_post"
   patch "posts/:id", to: "post#update"
+  delete "posts/:id", to: "post#destroy"
+  get "posts/:id", to: "post#show", as: "post"
 end
