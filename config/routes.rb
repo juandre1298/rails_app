@@ -14,4 +14,9 @@ Rails.application.routes.draw do
   #
   get "pages/home", to: "pages#home"
   get "pages/about", to: "pages#about"
+
+  get "posts", to: "post#index"
+  get "post/:id", to: "post#show", as: "post"
+  get "posts/new", to: "post#new"
+  post "posts", to: "post#create"
 end
